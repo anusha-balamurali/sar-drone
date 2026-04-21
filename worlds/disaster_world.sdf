@@ -1,0 +1,984 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="disaster_world">
+
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+
+    <!-- Lighting: harsh post-disaster look -->
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 20 0 0 0</pose>
+      <diffuse>0.6 0.55 0.45 1</diffuse>
+      <specular>0.15 0.15 0.1 1</specular>
+      <direction>-0.5 0.3 -0.8</direction>
+    </light>
+    <light name="fill_light" type="directional">
+      <pose>0 0 15 0 0 0</pose>
+      <diffuse>0.15 0.15 0.2 1</diffuse>
+      <specular>0 0 0 1</specular>
+      <direction>0.5 -0.3 -0.6</direction>
+    </light>
+
+    <!-- Ground — cracked dusty earth tone -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>120 120</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>120 120</size></plane></geometry>
+          <material>
+            <ambient>0.32 0.27 0.2 1</ambient>
+            <diffuse>0.38 0.32 0.22 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══════════════════════════════════════════════════
+         COLLAPSED BUILDING 1 — pancake collapse, NE zone
+         ═══════════════════════════════════════════════════ -->
+
+    <!-- Main fallen slab -->
+    <model name="b1_main_slab">
+      <static>true</static>
+      <pose>8 5 0.3 0 0.08 0.3</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>10 7 0.4</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>10 7 0.4</size></box></geometry>
+          <material><ambient>0.38 0.36 0.33 1</ambient><diffuse>0.43 0.41 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Broken wall stub standing -->
+    <model name="b1_wall_stub_a">
+      <static>true</static>
+      <pose>10 2 1.2 0 0.12 0.3</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>1.0 5 2.4</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>1.0 5 2.4</size></box></geometry>
+          <material><ambient>0.4 0.38 0.35 1</ambient><diffuse>0.45 0.43 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Jagged broken top of wall -->
+    <model name="b1_wall_stub_top">
+      <static>true</static>
+      <pose>10.3 0.5 2.6 0.1 0.2 0.35</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.9 1.5 0.6</size></box></geometry>
+          <material><ambient>0.38 0.36 0.33 1</ambient><diffuse>0.43 0.41 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Leaning wall panel -->
+    <model name="b1_leaning_panel">
+      <static>true</static>
+      <pose>6 7 1.5 0.5 0 0.3</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4 0.3 3</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>4 0.3 3</size></box></geometry>
+          <material><ambient>0.42 0.4 0.37 1</ambient><diffuse>0.47 0.45 0.42 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Exposed rebar beams sticking out -->
+    <model name="b1_rebar_1">
+      <static>true</static>
+      <pose>11 4 0.8 0 1.2 0.3</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.04</radius><length>3.5</length></cylinder></geometry>
+          <material><ambient>0.25 0.22 0.2 1</ambient><diffuse>0.3 0.27 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="b1_rebar_2">
+      <static>true</static>
+      <pose>9 6.5 0.7 0.2 1.1 0.6</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.04</radius><length>2.5</length></cylinder></geometry>
+          <material><ambient>0.25 0.22 0.2 1</ambient><diffuse>0.3 0.27 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══════════════════════════════════════════════════
+         COLLAPSED BUILDING 2 — NW zone, wall still standing
+         ═══════════════════════════════════════════════════ -->
+
+    <model name="b2_standing_wall">
+      <static>true</static>
+      <pose>-9 6 2.5 0 0 -0.2</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>7 0.5 5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>7 0.5 5</size></box></geometry>
+          <material><ambient>0.4 0.38 0.35 1</ambient><diffuse>0.45 0.43 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Crack in the wall — dark inset strip -->
+    <model name="b2_wall_crack">
+      <static>true</static>
+      <pose>-8.5 5.75 2.0 0 0 -0.2</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.06 0.08 2.5</size></box></geometry>
+          <material><ambient>0.1 0.08 0.07 1</ambient><diffuse>0.12 0.1 0.09 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="b2_fallen_section">
+      <static>true</static>
+      <pose>-11 4 0.25 0.1 0 -0.2</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>5 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>5 0.5 0.5</size></box></geometry>
+          <material><ambient>0.4 0.38 0.35 1</ambient><diffuse>0.45 0.43 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="b2_floor_slab">
+      <static>true</static>
+      <pose>-10 2 0.18 -0.05 0.05 -0.15</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>6 5 0.35</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>6 5 0.35</size></box></geometry>
+          <material><ambient>0.36 0.34 0.31 1</ambient><diffuse>0.41 0.39 0.36 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="b2_corner_pillar">
+      <static>true</static>
+      <pose>-13 0 1.0 0.05 0 0.1</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.8 0.8 2.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.8 0.8 2.0</size></box></geometry>
+          <material><ambient>0.42 0.4 0.37 1</ambient><diffuse>0.47 0.45 0.42 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══════════════════════════════════════════════════
+         COLLAPSED BUILDING 3 — SE zone, partial structure
+         ═══════════════════════════════════════════════════ -->
+
+    <model name="b3_partial_wall">
+      <static>true</static>
+      <pose>12 -8 2.0 0 0 1.1</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>6 0.6 4.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>6 0.6 4.0</size></box></geometry>
+          <material><ambient>0.43 0.41 0.38 1</ambient><diffuse>0.48 0.46 0.43 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="b3_rubble_heap">
+      <static>true</static>
+      <pose>14 -6 0.5 0.15 0.1 0.8</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4 3 1.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>4 3 1.0</size></box></geometry>
+          <material><ambient>0.35 0.33 0.3 1</ambient><diffuse>0.4 0.38 0.35 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="b3_broken_roof">
+      <static>true</static>
+      <pose>10 -11 0.3 0.3 0 1.2</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>5 3 0.3</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>5 3 0.3</size></box></geometry>
+          <material><ambient>0.4 0.38 0.35 1</ambient><diffuse>0.45 0.43 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══════════════════════════════════════════════════
+         COLLAPSED BUILDING 4 — SW corner
+         ═══════════════════════════════════════════════════ -->
+
+    <model name="b4_corner_block">
+      <static>true</static>
+      <pose>-13 -10 1.4 0 0 0.5</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4 4 2.8</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>4 4 2.8</size></box></geometry>
+          <material><ambient>0.43 0.41 0.38 1</ambient><diffuse>0.48 0.46 0.43 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="b4_collapsed_side">
+      <static>true</static>
+      <pose>-10 -13 0.2 0.05 0.1 0.6</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>5 0.4 0.4</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>5 0.4 0.4</size></box></geometry>
+          <material><ambient>0.4 0.38 0.35 1</ambient><diffuse>0.45 0.43 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══════════════════════════════════════════════════
+         SCATTERED RUBBLE & DEBRIS across the scene
+         ═══════════════════════════════════════════════════ -->
+
+    <model name="rubble_1">
+      <static>true</static>
+      <pose>4 -5 0.3 0.15 0.1 0.4</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3 3 0.6</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>3 3 0.6</size></box></geometry>
+          <material><ambient>0.33 0.31 0.28 1</ambient><diffuse>0.38 0.36 0.33 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rubble_2">
+      <static>true</static>
+      <pose>-5 -3 0.2 -0.1 0.15 0.6</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>2 2.5 0.4</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>2 2.5 0.4</size></box></geometry>
+          <material><ambient>0.33 0.31 0.28 1</ambient><diffuse>0.38 0.36 0.33 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rubble_3">
+      <static>true</static>
+      <pose>0 -10 0.25 0.2 0 0.3</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>2.5 2 0.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>2.5 2 0.5</size></box></geometry>
+          <material><ambient>0.33 0.31 0.28 1</ambient><diffuse>0.38 0.36 0.33 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rubble_4">
+      <static>true</static>
+      <pose>-9 0 0.2 0 0.1 1.2</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>2 1.5 0.4</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>2 1.5 0.4</size></box></geometry>
+          <material><ambient>0.33 0.31 0.28 1</ambient><diffuse>0.38 0.36 0.33 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rubble_5">
+      <static>true</static>
+      <pose>2 -13 0.2 0.1 0.05 1.0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>1.5 1.2 0.35</size></box></geometry>
+          <material><ambient>0.33 0.31 0.28 1</ambient><diffuse>0.38 0.36 0.33 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rubble_6">
+      <static>true</static>
+      <pose>6 1 0.15 0.05 0.1 0.7</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>1.8 1.3 0.3</size></box></geometry>
+          <material><ambient>0.33 0.31 0.28 1</ambient><diffuse>0.38 0.36 0.33 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Concrete slabs -->
+    <model name="slab_1">
+      <static>true</static>
+      <pose>2 7 0.4 0 0.25 0.8</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4 2.5 0.2</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>4 2.5 0.2</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="slab_2">
+      <static>true</static>
+      <pose>-3 8 0.3 0.1 0.15 0.2</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>3 2 0.2</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="slab_3">
+      <static>true</static>
+      <pose>5 -13 0.2 0.2 0 0.5</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>3.5 2 0.2</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Steel beams / pipes scattered -->
+    <model name="beam_1">
+      <static>true</static>
+      <pose>6 -10 0.15 0 0 0.6</pose>
+      <link name="link">
+        <collision name="col"><geometry><cylinder><radius>0.12</radius><length>5</length></cylinder></geometry></collision>
+        <visual name="vis">
+          <geometry><cylinder><radius>0.12</radius><length>5</length></cylinder></geometry>
+          <material><ambient>0.28 0.28 0.32 1</ambient><diffuse>0.33 0.33 0.37 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="beam_2">
+      <static>true</static>
+      <pose>-4 10 0.12 0 0 1.1</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.1</radius><length>4</length></cylinder></geometry>
+          <material><ambient>0.28 0.28 0.32 1</ambient><diffuse>0.33 0.33 0.37 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="beam_3">
+      <static>true</static>
+      <pose>15 2 0.12 0 0 0.3</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.1</radius><length>6</length></cylinder></geometry>
+          <material><ambient>0.28 0.28 0.32 1</ambient><diffuse>0.33 0.33 0.37 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Broken vehicle / car wreck suggestion -->
+    <model name="vehicle_body">
+      <static>true</static>
+      <pose>3 -1 0.35 0.05 0 0.8</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.5 1.5 0.7</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>3.5 1.5 0.7</size></box></geometry>
+          <material><ambient>0.25 0.23 0.2 1</ambient><diffuse>0.3 0.28 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="vehicle_roof">
+      <static>true</static>
+      <pose>3.2 -1 0.85 0.05 0.15 0.8</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>2 1.3 0.5</size></box></geometry>
+          <material><ambient>0.22 0.2 0.18 1</ambient><diffuse>0.27 0.25 0.22 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Dust/smoke column suggestion — tall thin dark pillar -->
+    <model name="smoke_col_1">
+      <static>true</static>
+      <pose>8 5 4.0 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.4</radius><length>6</length></cylinder></geometry>
+          <material>
+            <ambient>0.18 0.16 0.14 0.3</ambient>
+            <diffuse>0.2 0.18 0.16 0.2</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══════════════════════════════════════════════════
+         VICTIMS — human figure shapes lying on ground
+         Each victim: torso + head + 2 arms + 2 legs
+         All parts bright red so camera detection still works
+         Pose: lying flat (rotated 90° around X axis)
+         ═══════════════════════════════════════════════════ -->
+
+    <!-- VICTIM 1 — near building 3, x=10 y=-3 -->
+    <!-- Torso -->
+    <model name="victim_1_torso">
+      <static>true</static>
+      <pose>10 -3 0.14 0 1.5708 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><cylinder><radius>0.18</radius><length>0.7</length></cylinder></geometry></collision>
+        <visual name="body">
+          <geometry><cylinder><radius>0.18</radius><length>0.7</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Head -->
+    <model name="victim_1_head">
+      <static>true</static>
+      <pose>10.5 -3 0.16 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><sphere><radius>0.14</radius></sphere></geometry>
+          <material><ambient>0.8 0.6 0.5 1</ambient><diffuse>0.8 0.6 0.5 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Left arm -->
+    <model name="victim_1_arm_l">
+      <static>true</static>
+      <pose>9.95 -3.35 0.1 0 1.5708 0.4</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.07</radius><length>0.5</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Right arm -->
+    <model name="victim_1_arm_r">
+      <static>true</static>
+      <pose>9.95 -2.65 0.1 0 1.5708 -0.4</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.07</radius><length>0.5</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Left leg -->
+    <model name="victim_1_leg_l">
+      <static>true</static>
+      <pose>9.45 -3.2 0.1 0 1.5708 0.15</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.09</radius><length>0.65</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Right leg -->
+    <model name="victim_1_leg_r">
+      <static>true</static>
+      <pose>9.45 -2.8 0.1 0 1.5708 -0.15</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.09</radius><length>0.65</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- VICTIM 2 — SW rubble zone, x=-9 y=-7 -->
+    <model name="victim_2_torso">
+      <static>true</static>
+      <pose>-9 -7 0.14 0 1.5708 0.5</pose>
+      <link name="link">
+        <collision name="col"><geometry><cylinder><radius>0.18</radius><length>0.7</length></cylinder></geometry></collision>
+        <visual name="body">
+          <geometry><cylinder><radius>0.18</radius><length>0.7</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_2_head">
+      <static>true</static>
+      <pose>-8.52 -6.72 0.16 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><sphere><radius>0.14</radius></sphere></geometry>
+          <material><ambient>0.8 0.6 0.5 1</ambient><diffuse>0.8 0.6 0.5 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_2_arm_l">
+      <static>true</static>
+      <pose>-9.1 -7.38 0.1 0 1.5708 0.9</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.07</radius><length>0.5</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_2_arm_r">
+      <static>true</static>
+      <pose>-8.85 -6.65 0.1 0 1.5708 0.1</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.07</radius><length>0.5</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_2_leg_l">
+      <static>true</static>
+      <pose>-9.48 -7.22 0.1 0 1.5708 0.65</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.09</radius><length>0.65</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_2_leg_r">
+      <static>true</static>
+      <pose>-9.38 -6.78 0.1 0 1.5708 0.35</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.09</radius><length>0.65</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- VICTIM 3 — south open area, x=-2 y=-14 -->
+    <model name="victim_3_torso">
+      <static>true</static>
+      <pose>-2 -14 0.14 0 1.5708 1.0</pose>
+      <link name="link">
+        <collision name="col"><geometry><cylinder><radius>0.18</radius><length>0.7</length></cylinder></geometry></collision>
+        <visual name="body">
+          <geometry><cylinder><radius>0.18</radius><length>0.7</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_3_head">
+      <static>true</static>
+      <pose>-1.46 -13.65 0.16 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><sphere><radius>0.14</radius></sphere></geometry>
+          <material><ambient>0.8 0.6 0.5 1</ambient><diffuse>0.8 0.6 0.5 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_3_arm_l">
+      <static>true</static>
+      <pose>-2.1 -14.42 0.1 0 1.5708 1.4</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.07</radius><length>0.5</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_3_arm_r">
+      <static>true</static>
+      <pose>-1.75 -13.6 0.1 0 1.5708 0.6</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.07</radius><length>0.5</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_3_leg_l">
+      <static>true</static>
+      <pose>-2.52 -14.18 0.1 0 1.5708 1.15</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.09</radius><length>0.65</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_3_leg_r">
+      <static>true</static>
+      <pose>-2.42 -13.82 0.1 0 1.5708 0.85</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.09</radius><length>0.65</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- VICTIM 4 — NE open area, x=14 y=8 -->
+    <model name="victim_4_torso">
+      <static>true</static>
+      <pose>14 8 0.14 0 1.5708 0.2</pose>
+      <link name="link">
+        <collision name="col"><geometry><cylinder><radius>0.18</radius><length>0.7</length></cylinder></geometry></collision>
+        <visual name="body">
+          <geometry><cylinder><radius>0.18</radius><length>0.7</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_4_head">
+      <static>true</static>
+      <pose>14.49 8.1 0.16 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><sphere><radius>0.14</radius></sphere></geometry>
+          <material><ambient>0.8 0.6 0.5 1</ambient><diffuse>0.8 0.6 0.5 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_4_arm_l">
+      <static>true</static>
+      <pose>13.9 7.62 0.1 0 1.5708 0.6</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.07</radius><length>0.5</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_4_arm_r">
+      <static>true</static>
+      <pose>14.1 8.38 0.1 0 1.5708 -0.2</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.07</radius><length>0.5</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_4_leg_l">
+      <static>true</static>
+      <pose>13.48 7.88 0.1 0 1.5708 0.35</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.09</radius><length>0.65</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="victim_4_leg_r">
+      <static>true</static>
+      <pose>13.52 8.12 0.1 0 1.5708 0.05</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><cylinder><radius>0.09</radius><length>0.65</length></cylinder></geometry>
+          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══════════════════════════════════════════════════
+         PRE-PLACED SUPPLY KITS — buried underground at z=-5
+         drone_controller moves them up via set_pose on drop
+         ═══════════════════════════════════════════════════ -->
+
+    <model name="supply_kit_1">
+      <static>true</static>
+      <pose>0 0 -5 0 0 0</pose>
+      <link name="link">
+        <visual name="box_vis">
+          <geometry><box><size>0.5 0.5 0.4</size></box></geometry>
+          <material><ambient>1 1 0 1</ambient><diffuse>1 0.9 0 1</diffuse></material>
+        </visual>
+        <visual name="cross_h">
+          <pose>0 0 0.23 0 0 0</pose>
+          <geometry><box><size>0.5 0.12 0.06</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        </visual>
+        <visual name="cross_v">
+          <pose>0 0 0.23 0 0 1.5708</pose>
+          <geometry><box><size>0.5 0.12 0.06</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="supply_kit_2">
+      <static>true</static>
+      <pose>0 0 -5 0 0 0</pose>
+      <link name="link">
+        <visual name="box_vis">
+          <geometry><box><size>0.5 0.5 0.4</size></box></geometry>
+          <material><ambient>1 1 0 1</ambient><diffuse>1 0.9 0 1</diffuse></material>
+        </visual>
+        <visual name="cross_h">
+          <pose>0 0 0.23 0 0 0</pose>
+          <geometry><box><size>0.5 0.12 0.06</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        </visual>
+        <visual name="cross_v">
+          <pose>0 0 0.23 0 0 1.5708</pose>
+          <geometry><box><size>0.5 0.12 0.06</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="supply_kit_3">
+      <static>true</static>
+      <pose>0 0 -5 0 0 0</pose>
+      <link name="link">
+        <visual name="box_vis">
+          <geometry><box><size>0.5 0.5 0.4</size></box></geometry>
+          <material><ambient>1 1 0 1</ambient><diffuse>1 0.9 0 1</diffuse></material>
+        </visual>
+        <visual name="cross_h">
+          <pose>0 0 0.23 0 0 0</pose>
+          <geometry><box><size>0.5 0.12 0.06</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        </visual>
+        <visual name="cross_v">
+          <pose>0 0 0.23 0 0 1.5708</pose>
+          <geometry><box><size>0.5 0.12 0.06</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="supply_kit_4">
+      <static>true</static>
+      <pose>0 0 -5 0 0 0</pose>
+      <link name="link">
+        <visual name="box_vis">
+          <geometry><box><size>0.5 0.5 0.4</size></box></geometry>
+          <material><ambient>1 1 0 1</ambient><diffuse>1 0.9 0 1</diffuse></material>
+        </visual>
+        <visual name="cross_h">
+          <pose>0 0 0.23 0 0 0</pose>
+          <geometry><box><size>0.5 0.12 0.06</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        </visual>
+        <visual name="cross_v">
+          <pose>0 0 0.23 0 0 1.5708</pose>
+          <geometry><box><size>0.5 0.12 0.06</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <physics type="ode">
+      <real_time_update_rate>1000</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+    </physics>
+
+
+    <!-- ═══════════════════════════════════════════════════
+         SAR DRONE — full quadrotor with sensors & plugins
+         ═══════════════════════════════════════════════════ -->
+    <model name="sar_drone">
+      <pose>0 0 0.3 0 0 0</pose>
+
+      <link name="base_link">
+        <inertial>
+          <mass>1.5</mass>
+          <inertia>
+            <ixx>0.02</ixx><ixy>0</ixy><ixz>0</ixz>
+            <iyy>0.02</iyy><iyz>0</iyz><izz>0.04</izz>
+          </inertia>
+        </inertial>
+        <collision name="col">
+          <geometry><box><size>0.5 0.5 0.12</size></box></geometry>
+        </collision>
+
+        <!-- Main body -->
+        <visual name="body">
+          <geometry><box><size>0.5 0.5 0.12</size></box></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+        </visual>
+
+        <!-- Rotor arms -->
+        <visual name="arm_fr">
+          <pose>0.175 -0.175 0 0 0 -0.7854</pose>
+          <geometry><box><size>0.38 0.055 0.04</size></box></geometry>
+          <material><ambient>0.12 0.12 0.12 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+        </visual>
+        <visual name="arm_fl">
+          <pose>0.175 0.175 0 0 0 0.7854</pose>
+          <geometry><box><size>0.38 0.055 0.04</size></box></geometry>
+          <material><ambient>0.12 0.12 0.12 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+        </visual>
+        <visual name="arm_rr">
+          <pose>-0.175 -0.175 0 0 0 0.7854</pose>
+          <geometry><box><size>0.38 0.055 0.04</size></box></geometry>
+          <material><ambient>0.12 0.12 0.12 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+        </visual>
+        <visual name="arm_rl">
+          <pose>-0.175 0.175 0 0 0 -0.7854</pose>
+          <geometry><box><size>0.38 0.055 0.04</size></box></geometry>
+          <material><ambient>0.12 0.12 0.12 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+        </visual>
+
+        <!-- Propeller discs -->
+        <visual name="prop_fr">
+          <pose>0.28 -0.28 0.03 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>0.015</length></cylinder></geometry>
+          <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+        </visual>
+        <visual name="prop_fl">
+          <pose>0.28 0.28 0.03 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>0.015</length></cylinder></geometry>
+          <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+        </visual>
+        <visual name="prop_rr">
+          <pose>-0.28 -0.28 0.03 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>0.015</length></cylinder></geometry>
+          <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+        </visual>
+        <visual name="prop_rl">
+          <pose>-0.28 0.28 0.03 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>0.015</length></cylinder></geometry>
+          <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+        </visual>
+
+        <!-- Landing legs -->
+        <visual name="leg_fr">
+          <pose>0.18 -0.18 -0.1 0 0 0</pose>
+          <geometry><cylinder><radius>0.014</radius><length>0.18</length></cylinder></geometry>
+          <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+        </visual>
+        <visual name="leg_fl">
+          <pose>0.18 0.18 -0.1 0 0 0</pose>
+          <geometry><cylinder><radius>0.014</radius><length>0.18</length></cylinder></geometry>
+          <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+        </visual>
+        <visual name="leg_rr">
+          <pose>-0.18 -0.18 -0.1 0 0 0</pose>
+          <geometry><cylinder><radius>0.014</radius><length>0.18</length></cylinder></geometry>
+          <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+        </visual>
+        <visual name="leg_rl">
+          <pose>-0.18 0.18 -0.1 0 0 0</pose>
+          <geometry><cylinder><radius>0.014</radius><length>0.18</length></cylinder></geometry>
+          <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+        </visual>
+
+        <!-- Camera body (blue, downward) -->
+        <visual name="camera_vis">
+          <pose>0 0 -0.07 0 0 0</pose>
+          <geometry><box><size>0.05 0.05 0.04</size></box></geometry>
+          <material><ambient>0.1 0.1 0.8 1</ambient><diffuse>0.1 0.1 0.8 1</diffuse></material>
+        </visual>
+
+        <!-- LiDAR cylinder (blue, top) -->
+        <visual name="lidar_vis">
+          <pose>0 0 0.09 0 0 0</pose>
+          <geometry><cylinder><radius>0.04</radius><length>0.06</length></cylinder></geometry>
+          <material><ambient>0 0 0.9 1</ambient><diffuse>0 0 0.9 1</diffuse></material>
+        </visual>
+
+        <!-- IMU sensor -->
+        <sensor name="imu_sensor" type="imu">
+          <always_on>true</always_on>
+          <update_rate>100</update_rate>
+          <topic>/imu/data</topic>
+          <gz_frame_id>base_link</gz_frame_id>
+        </sensor>
+
+        <!-- RGB camera (downward facing) -->
+        <sensor name="front_camera" type="camera">
+          <always_on>true</always_on>
+          <update_rate>30</update_rate>
+          <topic>/camera/image_raw</topic>
+          <gz_frame_id>base_link</gz_frame_id>
+          <pose>0 0 -0.04 0 1.5708 0</pose>
+          <camera>
+            <horizontal_fov>1.5708</horizontal_fov>
+            <image>
+              <width>640</width><height>480</height>
+              <format>RGB_INT8</format>
+            </image>
+            <clip><near>0.1</near><far>100</far></clip>
+          </camera>
+        </sensor>
+
+        <!-- LiDAR -->
+        <sensor name="lidar" type="gpu_lidar">
+          <always_on>true</always_on>
+          <update_rate>10</update_rate>
+          <topic>/scan</topic>
+          <gz_frame_id>base_link</gz_frame_id>
+          <pose>0 0 0.09 0 0 0</pose>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>360</samples><resolution>1</resolution>
+                <min_angle>-3.14159</min_angle><max_angle>3.14159</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>1</samples>
+                <min_angle>0</min_angle><max_angle>0</max_angle>
+              </vertical>
+            </scan>
+            <range><min>0.1</min><max>20</max><resolution>0.01</resolution></range>
+          </lidar>
+        </sensor>
+
+        <!-- Depth camera -->
+        <sensor name="depth_camera" type="depth_camera">
+          <always_on>true</always_on>
+          <update_rate>15</update_rate>
+          <topic>/depth_camera</topic>
+          <gz_frame_id>base_link</gz_frame_id>
+          <pose>0 0 -0.06 0 1.5708 0</pose>
+          <camera>
+            <horizontal_fov>1.5708</horizontal_fov>
+            <image><width>320</width><height>240</height></image>
+            <clip><near>0.1</near><far>10</far></clip>
+          </camera>
+        </sensor>
+      </link>
+
+      <!-- Velocity control plugin (receives /cmd_vel) -->
+      <plugin filename="gz-sim-velocity-control-system"
+              name="gz::sim::systems::VelocityControl">
+        <initial_linear>0 0 0</initial_linear>
+        <initial_angular>0 0 0</initial_angular>
+      </plugin>
+
+      <!-- Odometry publisher plugin (/odom) -->
+      <plugin filename="gz-sim-odometry-publisher-system"
+              name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>odom</odom_frame>
+        <robot_base_frame>base_link</robot_base_frame>
+        <odom_publish_frequency>50</odom_publish_frequency>
+        <dimensions>3</dimensions>
+      </plugin>
+
+    </model>
+
+  </world>
+</sdf>
